@@ -1,0 +1,6 @@
+{% macro badge(l) %}{% if l.status=='approved' and l.due_date < today() %}<span class="b late">Terlambat</span>{% else %}<span class="b {{ l.status }}">{{ STATUS[l.status] }}</span>{% endif %}{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro letter(l) %}{% if l.letter_text %}<p style="white-space:pre-wrap">{{ l.letter_text }}</p>{% endif %}
+{% if l.letter_file %}{% set u = url_for('letter_file', name=l.letter_file) %}
+{% if l.letter_file.endswith('.pdf') %}<iframe class="pdf" src="{{ u }}"></iframe>{% else %}<img class="letter" src="{{ u }}" alt="Lampiran surat">{% endif %}
+<p><a href="{{ u }}" target="_blank">Buka lampiran</a></p>{% endif %}{% endmacro %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Ajukan Peminjaman</h1>
+<form id="reqform" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="cart_json" id="cart_json">
+<div class="card"><h2>Barang yang dipinjam</h2><div id="cart"></div><a href="{{ url_for('user.scan') }}">+ Tambah barang</a></div>
+<div class="card"><label>Keperluan / Kegiatan *</label><input name="purpose" required value="{{ form.get('purpose','') }}">
+<label>Penanggung Jawab *</label><input name="pic_name" required value="{{ form.get('pic_name', g.user.full_name) }}">
+<label>Divisi</label><input name="division" value="{{ form.get('division', g.user.division) }}">
+<div class="row"><div><label>Tanggal Pinjam *</label><input type="date" name="loan_date" required value="{{ form.get('loan_date', today) }}"></div>
+<div><label>Rencana Kembali *</label><input type="date" name="due_date" required value="{{ form.get('due_date','') }}"></div></div></div>
+<div class="card"><h2>Surat Peminjaman *</h2><p class="muted">Isi surat digital dan/atau unggah file/foto (PDF/JPG/PNG/WEBP, maks 5 MB).</p>
+<textarea name="letter_text" placeholder="Yang bertanda tangan di bawah ini ... mengajukan peminjaman ...">{{ form.get('letter_text','') }}</textarea>
+<label>Unggah / foto surat</label><input type="file" name="letter_file" accept=".pdf,.jpg,.jpeg,.png,.webp,image/*"></div>
+<button class="btn block">Kirim ke Admin</button></form>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='request.js') }}"></script>{% endblock %}

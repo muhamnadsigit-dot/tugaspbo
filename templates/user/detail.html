@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% from '_m.html' import badge, letter, csrf %}{% block content %}
+<h1>{{ l.ticket_no }} {{ badge(l) }}</h1>
+<div class="card"><p><b>Keperluan:</b> {{ l.purpose }}<br><b>Penanggung jawab:</b> {{ l.pic_name }} ({{ l.division }})<br><b>Pinjam:</b> {{ l.loan_date }} &nbsp; <b>Kembali:</b> {{ l.due_date }}
+{% if l.returned_at %}<br><b>Dikembalikan:</b> {{ l.returned_at }}{% endif %}</p>
+{% if l.status=='approved' and l.due_date < today() %}<p class="flash err">Terlambat! Segera kembalikan barang ke admin.</p>{% endif %}
+{% if l.admin_note %}<p><b>Catatan admin:</b> {{ l.admin_note }}</p>{% endif %}</div>
+<div class="card"><h2>Barang</h2>{% for i in items %}<p>{{ i.name }} ({{ i.code }}) × {{ i.qty }}{% if i.returned_qty %} <span class="muted">— kembali {{ i.returned_qty }}</span>{% endif %}</p>{% endfor %}</div>
+<div class="card"><h2>Surat</h2>{{ letter(l) }}</div>
+{% if l.status=='pending' %}<form method="post" action="{{ url_for('user.cancel', lid=l.id) }}" onsubmit="return confirm('Batalkan pengajuan?')">{{ csrf() }}<button class="btn danger block">Batalkan Pengajuan</button></form>{% endif %}
+{% endblock %}{% block scripts %}{% if request.args.get('new') %}<script>localStorage.removeItem('inv_cart');</script>{% endif %}{% endblock %}

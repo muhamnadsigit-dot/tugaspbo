@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from '_m.html' import badge %}{% block head %}<meta http-equiv="refresh" content="60">{% endblock %}{% block content %}
+<h1>Dashboard</h1>
+<div class="grid"><div class="stat"><b>{{ stats.jenis }}</b>Jenis barang</div><div class="stat"><b>{{ stats.tersedia }}</b>Unit tersedia</div><div class="stat"><b>{{ stats.dipinjam }}</b>Unit dipinjam</div>
+<div class="stat"><b>{{ stats.pending }}</b>Surat menunggu</div><div class="stat warn"><b>{{ stats.terlambat }}</b>Terlambat</div></div>
+<div class="card"><h2>Surat Menunggu Persetujuan</h2><div class="scroll"><table><tr><th>No. Surat</th><th>Peminjam</th><th>Barang</th><th>Tanggal</th><th></th></tr>
+{% for l in pending %}<tr><td>{{ l.ticket_no }}</td><td>{{ l.full_name }}<br><span class="muted">{{ l.division }}</span></td><td>{{ l.items_txt }}</td><td>{{ l.loan_date }} → {{ l.due_date }}</td><td><a class="btn" href="{{ url_for('admin.loan_detail', lid=l.id) }}">Tinjau</a></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Tidak ada.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Sedang Dipinjam</h2><div class="scroll"><table><tr><th>No. Surat</th><th>Peminjam</th><th>Barang (sisa)</th><th>Pinjam</th><th>Tenggat</th><th>Status</th><th></th></tr>
+{% for l in active %}<tr><td>{{ l.ticket_no }}</td><td>{{ l.full_name }}</td><td>{{ l.items_txt }}</td><td>{{ l.loan_date }}</td><td>{{ l.due_date }}</td><td>{{ badge(l) }}</td><td><a class="btn" href="{{ url_for('admin.loan_detail', lid=l.id) }}">Proses</a></td></tr>
+{% else %}<tr><td colspan="7" class="muted">Tidak ada.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Stok Barang</h2><div class="scroll"><table><tr><th>Kode</th><th>Nama</th><th>Tersedia</th><th>Dipinjam</th><th>Rusak Berat</th><th>Hilang</th><th>Total</th></tr>
+{% for i in stock %}<tr><td>{{ i.code }}</td><td>{{ i.name }}</td><td><b>{{ i.available_qty }}</b></td><td>{{ i.borrowed }}</td><td>{{ i.damaged_qty }}</td><td>{{ i.lost_qty }}</td><td>{{ i.total_qty }}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

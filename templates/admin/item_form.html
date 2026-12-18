@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}<h1>{{ 'Tambah' if new else 'Edit' }} Barang</h1>
+<form class="card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Kode Barang (unik, jadi isi barcode)</label><input name="code" value="{{ it.get('code','') }}" {{ 'readonly' if not new }} placeholder="kosongkan untuk otomatis">
+<label>Nama *</label><input name="name" required value="{{ it.get('name','') }}">
+<div class="row"><div><label>Kategori</label><input name="category" value="{{ it.get('category','') }}"></div><div><label>Kondisi</label><input name="condition" value="{{ it.get('condition','Baik') }}"></div>
+<div><label>Jumlah Total *</label><input type="number" min="0" name="total_qty" required value="{{ it.get('total_qty',1) }}"></div></div>
+<label>Deskripsi</label><textarea name="description">{{ it.get('description','') }}</textarea>
+{% if not new %}<label>Status</label><select name="is_active"><option value="1" {{ 'selected' if it['is_active'] in (1,'1') }}>Aktif</option><option value="0" {{ 'selected' if it['is_active'] in (0,'0') }}>Nonaktif</option></select>
+<p class="muted">Mengubah jumlah total menyesuaikan stok tersedia (total − dipinjam − rusak berat − hilang).</p>{% endif %}
+<button class="btn">Simpan</button><a class="btn sec" href="{{ url_for('admin.items') }}">Batal</a></form>{% endblock %}
