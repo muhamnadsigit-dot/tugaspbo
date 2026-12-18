@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_m.html' import badge %}{% block content %}
+<h1>Halo, {{ g.user.full_name }}</h1>
+<a class="btn block" href="{{ url_for('user.scan') }}">📷 Scan Barang untuk Dipinjam</a>
+<a class="btn sec block" href="{{ url_for('user.request_loan') }}">📝 Ajukan Surat Peminjaman</a>
+<div class="card" style="margin-top:14px"><h2>Peminjaman Terakhir</h2>
+{% for l in loans %}<p><a href="{{ url_for('user.detail', lid=l.id) }}"><b>{{ l.ticket_no }}</b></a> {{ badge(l) }}<br><span class="muted">{{ l.purpose }} • kembali {{ l.due_date }}</span></p>
+{% else %}<p class="muted">Belum ada pengajuan.</p>{% endfor %}<a href="{{ url_for('user.my_loans') }}">Lihat semua</a></div>{% endblock %}

@@ -1,0 +1,5 @@
+Flask>=3.0
+openpyxl>=3.1
+python-barcode>=0.15
+tzdata
+cryptography   # hanya dipakai bila HTTPS=1 (sertifikat self-signed agar kamera HP bisa jalan)

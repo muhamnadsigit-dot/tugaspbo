@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<h1 class="noprint">Label Barcode</h1><button class="btn noprint" onclick="window.print()">🖨 Cetak</button>
+<div class="labels">{% for i in items %}<div class="label"><img class="barcode" src="{{ url_for('admin.barcode_img', code=i.code) }}" alt="{{ i.code }}"><br>{{ i.name }}</div>{% endfor %}</div>{% endblock %}

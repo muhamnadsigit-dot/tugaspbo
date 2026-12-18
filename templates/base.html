@@ -1,0 +1,11 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Inventaris Organisasi{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% block head %}{% endblock %}</head>
+<body class="{{ g.user.role if g.user else 'user' }}">
+{% if g.user %}<header class="top"><b>📦 Inventaris</b><nav>
+{% if g.user.role=='admin' %}<a href="{{ url_for('admin.dashboard') }}">Dashboard</a><a href="{{ url_for('admin.loan_list') }}">Peminjaman</a><a href="{{ url_for('admin.items') }}">Barang</a><a href="{{ url_for('admin.users') }}">Pengguna</a>
+{% else %}<a href="{{ url_for('user.home') }}">Beranda</a><a href="{{ url_for('user.scan') }}">Scan</a><a href="{{ url_for('user.request_loan') }}">Ajukan (<span id="cartBadge">0</span>)</a><a href="{{ url_for('user.my_loans') }}">Status</a>{% endif %}
+<form method="post" action="{{ url_for('auth.logout') }}" style="margin:0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Keluar ({{ g.user.username }})</button></form></nav></header>{% endif %}
+<main>{% for c,m in get_flashed_messages(with_categories=true) %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>{% block scripts %}{% endblock %}</body></html>

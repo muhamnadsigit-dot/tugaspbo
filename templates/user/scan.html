@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Scan Barang</h1><div id="msg"></div>
+<div class="card"><div id="reader"></div><button id="btn-scan" type="button" class="btn block">📷 Mulai Scan</button></div>
+<div class="card"><h2>Input Kode Manual</h2><div class="row"><input id="code" placeholder="mis. ITM-0001" autocapitalize="characters"><button id="btn-code" type="button" class="btn">Cari</button></div>
+<label>Atau cari nama barang</label><input id="q" placeholder="ketik min. 2 huruf"><div id="list"></div></div>
+<div class="card" id="res" hidden><h2 id="r-name"></h2><p id="r-info" class="muted"></p><p id="r-desc"></p>
+<label>Jumlah dipinjam</label><input id="r-qty" type="number" min="1" value="1"><button id="r-add" type="button" class="btn ok block" style="margin-top:10px">+ Tambah ke Daftar</button></div>
+<a class="btn block" href="{{ url_for('user.request_loan') }}">Lanjut ke Pengajuan →</a>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='html5-qrcode.min.js') }}"></script><script src="{{ url_for('static', filename='scan.js') }}"></script>{% endblock %}

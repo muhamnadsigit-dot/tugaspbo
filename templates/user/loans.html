@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from '_m.html' import badge %}{% block content %}<h1>Status Peminjaman</h1>
+{% for l in loans %}<div class="card"><a href="{{ url_for('user.detail', lid=l.id) }}"><b>{{ l.ticket_no }}</b></a> {{ badge(l) }}<br>{{ l.purpose }}<br><span class="muted">{{ l.loan_date }} → {{ l.due_date }}</span></div>
+{% else %}<p class="muted">Belum ada pengajuan.</p>{% endfor %}{% endblock %}

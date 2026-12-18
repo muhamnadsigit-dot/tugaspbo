@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card" style="max-width:380px;margin:40px auto"><h1>📦 Masuk Inventaris</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" autocomplete="username" required autofocus>
+<label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+<button class="btn block" style="margin-top:14px">Masuk</button></form>
+<p class="muted">Admin → dashboard PC. User → tampilan HP.</p></div>{% endblock %}

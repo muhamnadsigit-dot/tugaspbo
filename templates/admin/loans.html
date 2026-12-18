@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from '_m.html' import badge %}{% block content %}<h1>Data Peminjaman</h1>
+<form class="card row" method="get"><div><label>Status</label><select name="status"><option value="">Semua</option>
+{% for k,v in STATUS.items() %}<option value="{{ k }}" {{ 'selected' if st==k }}>{{ v }}</option>{% endfor %}<option value="overdue" {{ 'selected' if st=='overdue' }}>Terlambat</option></select></div>
+<div><label>Pinjam dari</label><input type="date" name="from" value="{{ df }}"></div><div><label>Sampai</label><input type="date" name="to" value="{{ dt }}"></div>
+<div><button class="btn">Filter</button><button class="btn ok" formaction="{{ url_for('admin.export') }}">⬇ Download Excel</button></div></form>
+<div class="scroll"><table><tr><th>No. Surat</th><th>Peminjam</th><th>Keperluan</th><th>Pinjam</th><th>Tenggat</th><th>Kembali</th><th>Status</th><th></th></tr>
+{% for l in loans %}<tr><td>{{ l.ticket_no }}</td><td>{{ l.full_name }}</td><td>{{ l.purpose }}</td><td>{{ l.loan_date }}</td><td>{{ l.due_date }}</td><td>{{ l.returned_at or '-' }}</td><td>{{ badge(l) }}</td><td><a href="{{ url_for('admin.loan_detail', lid=l.id) }}">Detail</a></td></tr>
+{% else %}<tr><td colspan="8" class="muted">Tidak ada data.</td></tr>{% endfor %}</table></div>{% endblock %}
