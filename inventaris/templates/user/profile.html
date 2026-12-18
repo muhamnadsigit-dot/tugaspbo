@@ -1,0 +1,9 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}{% from '_m.html' import csrf %}
+{% set page_title = 'Profil' %}{% set back = url_for('user.home') %}
+{% block ubody %}
+<div class="ucard" style="text-align:center"><div class="avatar" style="background:var(--navy);margin:0 auto 8px;width:64px;height:64px;font-size:1.8rem">{{ g.user.full_name[0]|upper }}</div><b style="font-size:1.15rem">{{ g.user.full_name }}</b><br><span class="muted">@{{ g.user.username }}{% if g.user.division %} • {{ g.user.division }}{% endif %}</span></div>
+<div class="ucard"><h3 class="sec" style="margin-top:0">Ganti Password</h3><form method="post">{{ csrf() }}
+<label>Password lama</label><input type="password" name="old" required autocomplete="current-password"><label>Password baru (min. 6)</label><input type="password" name="new" required autocomplete="new-password"><label>Ulangi password baru</label><input type="password" name="new2" required autocomplete="new-password">
+<button class="btn-navy">Simpan Password</button></form></div>
+<div class="ucard"><h3 class="sec" style="margin-top:0">Tentang Aplikasi</h3><p class="muted" style="margin:0">Aplikasi Inventaris Peminjaman Barang. Scan barcode, ajukan surat peminjaman, dan pantau statusnya.</p></div>
+<form method="post" action="{{ url_for('auth.logout') }}">{{ csrf() }}<button class="btn-line btn-red">{{ ico('logout') }} Keluar</button></form>{% endblock %}

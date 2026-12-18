@@ -1,0 +1,5 @@
+{% extends 'user/layout.html' %}{% from '_m.html' import chip %}
+{% set page_title = 'Riwayat Peminjaman' %}{% set back = url_for('user.home') %}
+{% block ubody %}{% for l in loans %}<a class="irow" style="align-items:flex-start" href="{{ url_for('user.detail', lid=l.id) }}"><div class="thumb">{{ l.cat|cat_icon }}</div>
+<div class="grow"><b>{{ l.items_txt }}</b><small>{{ l.loan_date|dmy }} – {{ l.due_date|dmy }}</small><small>{{ l.ticket_no }}</small><div style="margin-top:6px">{{ chip(l) }}</div></div></a>
+{% else %}<p class="muted">Belum ada pengajuan.</p>{% endfor %}{% endblock %}

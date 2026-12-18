@@ -1,0 +1,10 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}
+{% set page_title = 'Scan Barcode' %}{% set back = url_for('user.items') %}
+{% block ubody %}<div id="msg"></div>
+<div class="ucard"><div id="reader" style="min-height:40px"></div><button id="btn-scan" type="button" class="btn-navy">{{ ico('camera') }}<span id="scan-t">Mulai Scan</span></button>
+<button id="btn-photo" type="button" class="btn-line">{{ ico('camera') }} Foto Barcode (cadangan)</button>
+<input id="photo" type="file" accept="image/*" capture="environment" hidden><div id="reader-file" hidden></div>
+<p class="muted" style="margin:8px 0 0">Jika kamera live tidak mau terbuka, tekan "Foto Barcode" lalu potret barcode dengan kamera HP.</p></div>
+<div class="ucard"><h3 class="sec" style="margin-top:0">Input Kode Manual</h3><div class="field" style="margin:0"><input id="code" placeholder="mis. ITM-0001" autocapitalize="characters"></div><button id="btn-code" type="button" class="btn-line">Cari Kode</button>
+<h3 class="sec">Atau cari nama barang</h3><div class="searchbar">{{ ico('search') }}<input id="q" placeholder="ketik min. 2 huruf"></div><div id="list"></div></div>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='html5-qrcode.min.js') }}"></script><script src="{{ url_for('static', filename='scan.js') }}"></script>{% endblock %}

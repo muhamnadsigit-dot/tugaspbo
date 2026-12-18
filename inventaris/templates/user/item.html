@@ -1,0 +1,12 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}{% from '_m.html' import stock %}
+{% set page_title = 'Ajukan Peminjaman' %}{% set back = url_for('user.items') %}
+{% block ubody %}
+<div id="item" data-code="{{ i.code }}" data-name="{{ i.name }}" data-max="{{ i.available_qty }}" data-icon="{{ i.category|cat_icon }}" data-req="{{ url_for('user.request_loan') }}" data-list="{{ url_for('user.items') }}">
+<div class="ucard"><div class="irow" style="box-shadow:none;margin:0;padding:0"><div class="thumb" style="width:72px;height:72px;font-size:2.3rem">{{ i.category|cat_icon }}</div>
+<div class="grow"><b style="font-size:1.1rem">{{ i.name }}</b><small>{{ i.code }}{% if i.category %} • {{ i.category }}{% endif %}</small><small>Kondisi: {{ i.condition }}</small></div>{{ stock(i) }}</div>
+{% if i.description %}<p class="muted" style="margin:10px 0 0">{{ i.description }}</p>{% endif %}<p style="margin:10px 0 0"><b>Stok Tersedia: {{ i.available_qty }} Unit</b></p></div>
+<div id="msg"></div>
+{% if i.available_qty>0 %}<label>Jumlah Barang <i>*</i></label><div class="stepper"><button type="button" id="minus">−</button><input id="qty" type="number" min="1" max="{{ i.available_qty }}" value="1" inputmode="numeric"><button type="button" id="plus">+</button></div>
+<button type="button" class="btn-navy" id="go">{{ ico('send') }} Ajukan Peminjaman</button><button type="button" class="btn-line" id="more">+ Tambah ke Daftar &amp; Pilih Barang Lain</button>
+{% else %}<p class="flash err">Stok barang ini sedang habis.</p>{% endif %}</div>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='item.js') }}"></script>{% endblock %}

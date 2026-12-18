@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% from '_m.html' import badge, letter, csrf %}{% block content %}
+<h1>{{ l.ticket_no }} {{ badge(l) }}</h1>
+<div class="card"><p><b>Peminjam:</b> {{ l.full_name }} ({{ l.username }}) &nbsp; <b>PJ:</b> {{ l.pic_name }} &nbsp; <b>Divisi:</b> {{ l.division }}<br><b>Keperluan:</b> {{ l.purpose }}<br>
+<b>Pinjam:</b> {{ l.loan_date }} &nbsp; <b>Tenggat:</b> {{ l.due_date }} &nbsp; <b>Kembali:</b> {{ l.returned_at or '-' }}<br><b>Diajukan:</b> {{ l.created_at }}</p>{% if l.admin_note %}<p><b>Catatan:</b> {{ l.admin_note }}</p>{% endif %}</div>
+<div class="card"><h2>Pratinjau Surat</h2>{{ letter(l) }}</div>
+{% if l.status=='pending' %}<div class="card"><h2>Barang diminta</h2><table><tr><th>Barang</th><th>Diminta</th><th>Stok tersedia</th></tr>{% for i in items %}<tr><td>{{ i.name }} ({{ i.code }})</td><td>{{ i.qty }}</td><td>{{ i.available_qty }}</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('admin.loan_action', lid=l.id, action='approve') }}">{{ csrf() }}<label>Catatan (opsional untuk Setujui, wajib untuk Tolak)</label><input name="note">
+<button class="btn ok">✔ Setujui (kurangi stok)</button><button class="btn danger" formaction="{{ url_for('admin.loan_action', lid=l.id, action='reject') }}">✖ Tolak</button></form></div>
+{% elif l.status=='approved' %}<div class="card"><h2>Proses Pengembalian</h2>
+<form method="post" action="{{ url_for('admin.loan_action', lid=l.id, action='return') }}">{{ csrf() }}<div class="scroll"><table><tr><th>Barang</th><th>Sisa</th><th>Baik</th><th>Rusak Ringan</th><th>Rusak Berat</th><th>Hilang</th></tr>
+{% for i in items %}{% set sisa = i.qty - i.returned_qty %}<tr><td>{{ i.name }}<br><span class="muted">dipinjam {{ i.qty }}, kembali {{ i.returned_qty }}</span></td><td>{{ sisa }}</td>
+{% if sisa>0 %}{% for c in ['baik','rusak_ringan','rusak_berat','hilang'] %}<td><input type="number" min="0" max="{{ sisa }}" name="r_{{ i.id }}_{{ c }}" value="{{ sisa if c=='baik' else 0 }}" style="width:80px"></td>{% endfor %}{% else %}<td colspan="4" class="muted">selesai</td>{% endif %}</tr>{% endfor %}</table></div>
+<label>Catatan kondisi</label><input name="note"><button class="btn ok">Simpan Pengembalian</button></form>
+<p class="muted">Baik &amp; Rusak Ringan menambah stok tersedia; Rusak Berat &amp; Hilang dicatat terpisah.</p>
+<form method="post" action="{{ url_for('admin.loan_action', lid=l.id, action='cancel') }}" onsubmit="return confirm('Batalkan dan kembalikan stok?')">{{ csrf() }}<input name="note" placeholder="Alasan pembatalan"><button class="btn danger">Batalkan peminjaman</button></form></div>
+{% else %}<div class="card"><h2>Barang</h2>{% for i in items %}<p>{{ i.name }} × {{ i.qty }} (kembali {{ i.returned_qty }})</p>{% endfor %}</div>{% endif %}
+{% if logs %}<div class="card"><h2>Riwayat Pengembalian</h2><table><tr><th>Waktu</th><th>Barang</th><th>Jumlah</th><th>Kondisi</th><th>Catatan</th></tr>{% for r in logs %}<tr><td>{{ r.returned_at }}</td><td>{{ r.name }}</td><td>{{ r.qty }}</td><td>{{ COND[r.condition] }}</td><td>{{ r.note }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

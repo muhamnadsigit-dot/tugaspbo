@@ -1,0 +1,16 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}{% from '_m.html' import stock %}
+{% block uheader %}<header class="uh big"><div class="grow"><h1>Halo, {{ g.user.full_name.split(' ')[0] }}! 👋</h1><p>Selamat datang di aplikasi Inventaris Peminjaman Barang</p></div><a class="avatar" href="{{ url_for('user.profile') }}">{{ g.user.full_name[0]|upper }}</a></header>{% endblock %}
+{% block ubody %}
+<div class="ucard stats">
+<div class="srow"><span class="si">{{ ico('box',32) }}</span><div><small>Total Barang</small><b>{{ st.total }}</b></div></div>
+<div class="srow"><span class="si">{{ ico('users',32) }}</span><div><small>Peminjaman Aktif</small><b>{{ st.aktif }}</b></div></div>
+<div class="srow"><span class="si">{{ ico('calendar',32) }}</span><div><small>Peminjaman Bulan Ini</small><b>{{ st.bulan }}</b></div></div></div>
+<h3 class="sec" style="margin-top:6px">Menu Utama</h3>
+<div class="tiles">
+<a class="tile t1" href="{{ url_for('user.items') }}">{{ ico('box',30) }}Daftar Barang</a>
+<a class="tile t2" href="{{ url_for('user.request_loan') }}">{{ ico('clipboard',30) }}Ajukan Peminjaman</a>
+<a class="tile t3" href="{{ url_for('user.my_loans') }}">{{ ico('clock',30) }}Riwayat Peminjaman</a>
+<a class="tile t4" href="{{ url_for('user.scan') }}">{{ ico('camera',30) }}Scan Barcode</a></div>
+<div class="sechead"><h3>Barang Terpopuler</h3><a href="{{ url_for('user.items') }}">Lihat Semua ›</a></div>
+{% for i in popular %}<a class="irow" href="{{ url_for('user.item_detail', code=i.code) }}"><div class="thumb">{{ i.category|cat_icon }}</div><div class="grow"><b>{{ i.name }}</b><small>Stok: {{ i.available_qty }} Unit</small></div>{{ stock(i) }}</a>{% endfor %}
+{% endblock %}

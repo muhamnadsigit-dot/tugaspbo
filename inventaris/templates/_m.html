@@ -1,0 +1,9 @@
+{% macro badge(l) %}{% if l.status=='approved' and l.due_date < today() %}<span class="b late">Terlambat</span>{% else %}<span class="b {{ l.status }}">{{ STATUS[l.status] }}</span>{% endif %}{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro letter(l) %}{% if l.letter_text %}<p style="white-space:pre-wrap">{{ l.letter_text }}</p>{% endif %}
+{% if l.letter_file %}{% set u = url_for('letter_file', name=l.letter_file) %}
+{% if l.letter_file.endswith('.pdf') %}<iframe class="pdf" src="{{ u }}"></iframe>{% else %}<img class="letter" src="{{ u }}" alt="Lampiran surat">{% endif %}
+<p><a href="{{ u }}" target="_blank">Buka lampiran</a></p>{% endif %}{% endmacro %}
+{% set CHIP = {'pending':'Menunggu Persetujuan','approved':'Disetujui','returned':'Dikembalikan','rejected':'Ditolak','cancelled':'Dibatalkan'} %}
+{% macro chip(l) %}{% if l.status=='approved' and l.due_date < today() %}<span class="pill c-late">Terlambat</span>{% else %}<span class="pill c-{{ l.status }}">{{ CHIP[l.status] }}</span>{% endif %}{% endmacro %}
+{% macro stock(i) %}{% if i.available_qty<=0 %}<span class="pill p-out">Habis</span>{% elif i.available_qty<=2 %}<span class="pill p-low">Terbatas</span>{% else %}<span class="pill p-ok">Tersedia</span>{% endif %}{% endmacro %}

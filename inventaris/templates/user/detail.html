@@ -1,0 +1,11 @@
+{% extends 'user/layout.html' %}{% from '_m.html' import chip, letter, csrf %}{% from '_icons.html' import ico %}
+{% set page_title = 'Detail Peminjaman' %}{% set back = url_for('user.my_loans') %}
+{% block ubody %}
+<div class="ucard detail"><b style="font-size:1.1rem">{{ l.ticket_no }}</b> {{ chip(l) }}
+<p><b>Keperluan:</b> {{ l.purpose }}<br><b>Penanggung jawab:</b> {{ l.pic_name }}{% if l.division %} ({{ l.division }}){% endif %}<br><b>Pinjam:</b> {{ l.loan_date|dmy }}<br><b>Kembali:</b> {{ l.due_date|dmy }}{% if l.returned_at %}<br><b>Dikembalikan:</b> {{ l.returned_at|dmy }}{% endif %}</p>
+{% if l.status=='approved' and l.due_date < today() %}<p class="flash err">Terlambat! Segera kembalikan barang ke admin.</p>{% endif %}
+{% if l.admin_note %}<p><b>Catatan admin:</b> {{ l.admin_note }}</p>{% endif %}</div>
+<div class="ucard"><h3 class="sec" style="margin-top:0">Barang</h3>{% for i in items %}<div class="irow" style="box-shadow:none;padding:6px 0;margin:0"><div class="thumb" style="width:44px;height:44px;font-size:1.4rem">{{ i.category|cat_icon }}</div><div class="grow"><b>{{ i.name }}</b><small>{{ i.code }} × {{ i.qty }}{% if i.returned_qty %} • kembali {{ i.returned_qty }}{% endif %}</small></div></div>{% endfor %}</div>
+<div class="ucard"><h3 class="sec" style="margin-top:0">Surat</h3>{{ letter(l) }}</div>
+{% if l.status=='pending' %}<form method="post" action="{{ url_for('user.cancel', lid=l.id) }}" onsubmit="return confirm('Batalkan pengajuan?')">{{ csrf() }}<button class="btn-line btn-red">Batalkan Pengajuan</button></form>{% endif %}
+{% endblock %}{% block scripts %}{% if request.args.get('new') %}<script>localStorage.removeItem('inv_cart');badge()</script>{% endif %}{% endblock %}

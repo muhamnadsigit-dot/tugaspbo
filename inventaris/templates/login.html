@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_icons.html' import ico %}{% block flashes %}{% endblock %}{% block content %}
+<div class="login-top"><svg width="72" height="72" viewBox="0 0 64 64"><path d="M6 26L32 8l26 18v30H6z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="34" width="10" height="10" fill="#fff"/><rect x="34" y="34" width="10" height="10" fill="#fff"/><rect x="27" y="22" width="10" height="10" fill="#fff"/></svg>
+<h1>Inventaris<br>Peminjaman Barang</h1></div>
+<div class="login-body"><h2>Login</h2><p class="muted" style="margin:2px 0 16px">Silakan masuk ke akun Anda</p>
+{% for c,m in get_flashed_messages(with_categories=true) %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="field">{{ ico('mail') }}<input name="username" placeholder="Username" autocomplete="username" required autofocus></div>
+<div class="field">{{ ico('lock') }}<input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="eye" id="tg">Lihat</button></div>
+<label class="rem"><input type="checkbox" name="remember"> Ingat saya</label>
+<button class="btn-navy">Login</button></form>
+<p class="muted center" style="margin-top:18px">Belum punya akun atau lupa password? Hubungi admin.</p></div>{% endblock %}
+{% block scripts %}<script>const p=document.getElementById('pw');document.getElementById('tg').onclick=function(){p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Lihat':'Sembunyi'}</script>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}
+{% set page_title = 'Ajukan Peminjaman' %}{% set back = url_for('user.items') %}
+{% block ubody %}
+<form id="reqform" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="cart_json" id="cart_json">
+<div class="ucard"><h3 class="sec" style="margin-top:0">Barang yang dipinjam</h3><div id="cart"></div><a href="{{ url_for('user.items') }}">+ Tambah barang</a> · <a href="{{ url_for('user.scan') }}">📷 Scan</a></div>
+<label>Tanggal Peminjaman <i>*</i></label><input type="date" name="loan_date" required value="{{ form.get('loan_date', today) }}">
+<label>Tanggal Pengembalian <i>*</i></label><input type="date" name="due_date" required value="{{ form.get('due_date','') }}">
+<label>Keperluan <i>*</i></label><textarea name="purpose" required placeholder="Tuliskan keperluan peminjaman...">{{ form.get('purpose','') }}</textarea>
+<label>Penanggung Jawab <i>*</i></label><input name="pic_name" required value="{{ form.get('pic_name', g.user.full_name) }}">
+<label>Divisi</label><input name="division" value="{{ form.get('division', g.user.division) }}">
+<div class="ucard" style="margin-top:14px"><h3 class="sec" style="margin-top:0">Surat Peminjaman <i style="color:#d93025;font-style:normal">*</i></h3><p class="muted" style="margin:0 0 8px">Isi surat digital dan/atau unggah file/foto (PDF/JPG/PNG/WEBP, maks 5 MB).</p>
+<textarea name="letter_text" placeholder="Yang bertanda tangan di bawah ini ... mengajukan peminjaman ...">{{ form.get('letter_text','') }}</textarea>
+<label>Unggah / foto surat</label><input type="file" name="letter_file" accept=".pdf,.jpg,.jpeg,.png,.webp,image/*"></div>
+<button class="btn-navy">{{ ico('send') }} Ajukan Peminjaman</button></form>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='request.js') }}"></script>{% endblock %}

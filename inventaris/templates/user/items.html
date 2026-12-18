@@ -1,0 +1,7 @@
+{% extends 'user/layout.html' %}{% from '_icons.html' import ico %}{% from '_m.html' import stock %}
+{% set page_title = 'Daftar Barang' %}{% set back = url_for('user.home') %}
+{% block ubody %}
+<form method="get" class="searchbar">{{ ico('search') }}<input name="q" value="{{ q }}" placeholder="Cari barang..."></form>
+<a class="btn-line" style="margin:0 0 14px" href="{{ url_for('user.scan') }}">{{ ico('camera') }} Scan Barcode</a>
+{% for i in items %}<a class="irow" href="{{ url_for('user.item_detail', code=i.code) }}"><div class="thumb">{{ i.category|cat_icon }}</div><div class="grow"><b>{{ i.name }}</b><small>Stok: {{ i.available_qty }} Unit</small></div>{{ stock(i) }}<span class="chev">{{ ico('chev') }}</span></a>
+{% else %}<p class="muted">Barang tidak ditemukan.</p>{% endfor %}{% endblock %}

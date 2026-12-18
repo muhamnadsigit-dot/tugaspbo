@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_icons.html' import ico %}{% block flashes %}{% endblock %}
+{% block content %}
+{% block uheader %}<header class="uh">{% if back %}<a href="{{ back }}" class="ib">{{ ico('back') }}</a>{% endif %}<h1>{{ page_title }}</h1>
+<a class="ib" href="{{ url_for('user.request_loan') }}">{{ ico('cart',24) }}<span id="cartBadge" class="cb">0</span></a></header>{% endblock %}
+<div class="ubody">{% for c,m in get_flashed_messages(with_categories=true) %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% block ubody %}{% endblock %}</div>
+{% set ep = request.endpoint or '' %}
+<nav class="bnav">
+<a href="{{ url_for('user.home') }}" class="{{ 'on' if ep=='user.home' }}">{{ ico('home') }}Beranda</a>
+<a href="{{ url_for('user.items') }}" class="{{ 'on' if ep in ('user.items','user.item_detail','user.scan') }}">{{ ico('box') }}Barang</a>
+<a href="{{ url_for('user.my_loans') }}" class="{{ 'on' if ep in ('user.my_loans','user.detail','user.request_loan') }}">{{ ico('clipboard') }}Peminjaman</a>
+<a href="{{ url_for('user.profile') }}" class="{{ 'on' if ep=='user.profile' }}">{{ ico('user') }}Profil</a></nav>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<h1>Manajemen Barang</h1>
+<a class="btn" href="{{ url_for('admin.item_new') }}">+ Tambah Barang</a><a class="btn sec" href="{{ url_for('admin.labels') }}" target="_blank">🖨 Cetak Semua Label</a>
+<div class="scroll"><table><tr><th>Barcode</th><th>Kode / Nama</th><th>Kategori</th><th>Kondisi</th><th>Tersedia</th><th>Dipinjam</th><th>Total</th><th></th></tr>
+{% for i in items %}<tr><td><img src="{{ url_for('admin.barcode_img', code=i.code) }}" width="130" alt="barcode"></td><td><b>{{ i.code }}</b><br>{{ i.name }} {% if not i.is_active %}<span class="b">nonaktif</span>{% endif %}</td><td>{{ i.category }}</td><td>{{ i.condition }}</td><td>{{ i.available_qty }}</td><td>{{ i.borrowed }}</td><td>{{ i.total_qty }}</td>
+<td><a href="{{ url_for('admin.item_edit', iid=i.id) }}">Edit</a> · <a href="{{ url_for('admin.labels', code=i.code) }}" target="_blank">Label</a> · <a href="{{ url_for('admin.barcode_img', code=i.code, download=1) }}">Unduh</a>
+<form method="post" action="{{ url_for('admin.item_delete', iid=i.id) }}" style="display:inline" onsubmit="return confirm('Hapus barang?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger" style="padding:2px 8px">Hapus</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
